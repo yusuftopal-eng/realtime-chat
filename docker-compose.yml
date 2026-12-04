@@ -1,0 +1,13 @@
+services:
+  chat:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET (32+ characters)}
+    volumes:
+      - chat-data:/data
+    restart: unless-stopped
+
+volumes:
+  chat-data:
